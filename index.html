@@ -138,7 +138,7 @@
       "name": "¿Cuánto cuesta AntawaTec?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Veinticinco dólares al mes por taller, con IVA incluido. Ese precio cubre los 10 módulos, las notificaciones por WhatsApp, el soporte directo y todas las actualizaciones. Sin contratos y sin costos de instalación."
+        "text": "Veinticinco dólares al mes por taller, con IVA incluido. Ese precio cubre los 10 módulos, las notificaciones por WhatsApp, el soporte directo y todas las actualizaciones. Sin contratos y sin costos de instalación. Si pagas el año completo por adelantado son $225 en vez de $300: un 25% de descuento."
       }
     },
     {
@@ -892,6 +892,32 @@
     font-weight: 500;
     opacity: 0.75;
   }
+  .price-annual {
+    margin-top: var(--s-lg);
+    padding-top: var(--s-md);
+    border-top: 1px solid rgba(42, 34, 8, 0.18);
+  }
+  .price-annual-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .price-annual-badge {
+    background: var(--accent-pulse-ink);
+    color: var(--accent-pulse);
+    border-radius: 999px;
+    padding: 2px 8px;
+    letter-spacing: 0.04em;
+  }
+  .price-annual-amount { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .price-annual-amount .number { font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .price-annual-amount .per { font-size: 15px; font-weight: 500; opacity: 0.7; }
+  .price-annual-amount s { font-size: 15px; font-weight: 500; opacity: 0.55; }
   .pricing-card-features {
     padding: var(--s-xl);
     display: flex;
@@ -1890,11 +1916,12 @@ src="https://www.facebook.com/tr?id=857293140219121&ev=PageView&noscript=1"
     <section class="tile tile-soft" id="precio">
       <div class="container">
         <div class="pricing-head">
-          <span class="ty-eyebrow eyebrow-chip" style="color: var(--accent-pulse-ink);">Precio único · sin contratos</span>
-          <h2 class="ty-tile" style="margin-top: var(--s-md);">Un precio. Sin sorpresas.</h2>
+          <span class="ty-eyebrow eyebrow-chip" style="color: var(--accent-pulse-ink);">Mensual o anual · sin contratos</span>
+          <h2 class="ty-tile" style="margin-top: var(--s-md);">Precio claro. Sin sorpresas.</h2>
           <p class="ty-lead lead">
             Veinticinco dólares al mes por taller. Todo incluido — los 10 módulos,
             notificaciones por WhatsApp, soporte directo, actualizaciones constantes.
+            Y si pagas el año completo, ahorras 25%.
           </p>
         </div>
 
@@ -1907,6 +1934,15 @@ src="https://www.facebook.com/tr?id=857293140219121&ev=PageView&noscript=1"
               <span class="per">/mes</span>
             </div>
             <div class="price-sub">Por taller · IVA incluido</div>
+            <div class="price-annual">
+              <div class="price-annual-head">Pago anual <span class="price-annual-badge">Ahorra 25%</span></div>
+              <div class="price-annual-amount">
+                <span class="number">$225</span>
+                <span class="per">/año</span>
+                <s aria-label="Precio regular 300 dólares">$300</s>
+              </div>
+              <div class="price-sub">Equivale a $18.75 al mes · IVA incluido</div>
+            </div>
           </div>
           <div class="pricing-card-features">
             <ul class="feature-list">
@@ -1920,7 +1956,8 @@ src="https://www.facebook.com/tr?id=857293140219121&ev=PageView&noscript=1"
             <div class="pricing-card-ctas">
               <button class="btn-yellow" data-checkout-trigger="card">Pagar con tarjeta</button>
               <button class="btn-ghost-pill" data-checkout-trigger="bank">Pagar con transferencia</button>
-              <div class="pay-detail">Tarjeta procesada por Payphone · Transferencia revisada por nuestro equipo</div>
+              <button class="btn-ghost-pill" data-checkout-trigger="bank-annual">Pagar el año — $225</button>
+              <div class="pay-detail">Tarjeta procesada por Payphone · Transferencia revisada por nuestro equipo · El pago anual es por transferencia</div>
             </div>
           </div>
         </div>
@@ -2022,7 +2059,8 @@ src="https://www.facebook.com/tr?id=857293140219121&ev=PageView&noscript=1"
             <div class="faq-answer">
               Veinticinco dólares al mes por taller, con IVA incluido. Ese precio cubre los 10 módulos,
               las notificaciones por WhatsApp, el soporte directo y todas las actualizaciones.
-              Sin contratos y sin costos de instalación.
+              Sin contratos y sin costos de instalación. Si pagas el año completo por adelantado
+              son $225 en vez de $300: un 25% de descuento.
             </div>
           </details>
 

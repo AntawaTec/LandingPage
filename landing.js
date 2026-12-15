@@ -147,7 +147,8 @@ var PROMO_INTAKE_URL = FUNCTIONS_BASE + "/promo-intake";
     container.innerHTML = "";
     if (flow === "choose") renderChoose();
     else if (flow === "card") renderCard();
-    else if (flow === "bank") renderBank();
+    else if (flow === "bank") renderBank("monthly");
+    else if (flow === "bank-annual") renderBank("annual");
     else if (typeof flow === "function") flow();
     root.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -460,15 +461,31 @@ var PROMO_INTAKE_URL = FUNCTIONS_BASE + "/promo-intake";
   /* ----------------------------------------------------------
      Bank flow: form → bank details + proof upload → review
      ---------------------------------------------------------- */
-  function renderBank() {
-    renderBankForm({ shop: "", email: "" });
+  // Plan del pago por transferencia. El anual ($225 en vez de $300, 25% de
+  // descuento) es SOLO por transferencia: Payphone cobra fijo $25. El monto va
+  // en el comprobante y así el admin lo reconoce al aprobar (la aprobación da
+  // 30 días; los 12 meses se extienden a mano después de aprobar).
+  const BANK_PLANS = {
+    monthly: { amount: 25 },
+    annual: { amount: 225 },
+  };
+
+  function bankPlan(state) {
+    return state.plan === "annual" ? BANK_PLANS.annual : BANK_PLANS.monthly;
+  }
+
+  function renderBank(plan) {
+    renderBankForm({ shop: "", email: "", plan: plan === "annual" ? "annual" : "monthly" });
   }
 
   function renderBankForm(state) {
     const node = el(`
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-title">
         ${closeButton()}
-        <h3 id="bk-title">Pagar con transferencia</h3>
+        <h3 id="bk-title">${state.plan === "annual" ? "Pagar el año con transferencia" : "Pagar con transferencia"}</h3>
+        ${state.plan === "annual"
+          ? '<p class="modal-sub"><strong>Plan anual: $225</strong> en vez de $300 — ahorras 25%. IVA incluido.</p>'
+          : ""}
         <p class="modal-sub">Cuéntanos a dónde enviar el acceso. En el siguiente paso te mostramos los datos bancarios.</p>
 
         <form novalidate>
@@ -499,7 +516,7 @@ var PROMO_INTAKE_URL = FUNCTIONS_BASE + "/promo-intake";
       e.preventDefault();
       const form = e.currentTarget;
       if (!form.reportValidity()) return;
-      renderBankDetails({ shop: shopInput.value, email: emailInput.value });
+      renderBankDetails({ shop: shopInput.value, email: emailInput.value, plan: state.plan });
     });
 
     mount(node);
@@ -509,7 +526,7 @@ var PROMO_INTAKE_URL = FUNCTIONS_BASE + "/promo-intake";
     const node = el(`
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-title">
         ${closeButton()}
-        <h3 id="bk-title">Transfiere $25 a esta cuenta</h3>
+        <h3 id="bk-title">Transfiere $${bankPlan(state).amount} a esta cuenta</h3>
         <p class="modal-sub">Cuando recibamos tu comprobante, activamos tu taller en menos de 2 horas.</p>
 
         <div class="bank-details">
@@ -608,7 +625,7 @@ var PROMO_INTAKE_URL = FUNCTIONS_BASE + "/promo-intake";
       const fd = new FormData();
       fd.set("businessName", state.shop);
       fd.set("email", state.email);
-      fd.set("amount", "25");
+      fd.set("amount", String(bankPlan(state).amount));
       // Honeypot: vacío para humanos; un bot que lo llenó se delata solo.
       fd.set("website", node.querySelector('input[name="website"]').value);
       fd.set("file", file);
@@ -662,6 +679,9 @@ var PROMO_INTAKE_URL = FUNCTIONS_BASE + "/promo-intake";
             Nuestro equipo revisa tu pago manualmente. Suele tomar
             entre <strong>10 minutos y 2 horas</strong> en horario laboral.
           </p>
+          ${state.plan === "annual"
+            ? "<p>Tu plan anual cubre <strong>12 meses</strong> desde la activación.</p>"
+            : ""}
           <div class="magic-card">
             <div class="from">De: no-reply@mail.antwt.com</div>
             <div class="subj">Cuando aprobemos, te enviaremos a ${esc(state.email || "tu@email.com")}:</div>
